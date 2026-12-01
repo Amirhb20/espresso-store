@@ -94,6 +94,7 @@ function switchAuthForm(name) {
 document.querySelectorAll("[data-auth-show]").forEach(function (link) {
   link.addEventListener("click", function (e) {
     e.preventDefault();
+    if (switching) return; // keep the URL and the visible form in step
     const name = link.dataset.authShow;
     switchAuthForm(name);
     window.history.replaceState(null, "", "#" + name);
@@ -144,6 +145,11 @@ function writeJSON(key, value) {
   } catch (e) {
     return false;
   }
+}
+
+function getUsers() {
+  const users = readJSON(USERS_KEY, []);
+  return Array.isArray(users) ? users.filter(Boolean) : [];
 }
 
 // Salted SHA-256 so the password itself is never stored as plain text.
@@ -274,7 +280,7 @@ authForms.signup.addEventListener("submit", async function (e) {
   const submitBtn = form.querySelector(".auth-submit");
   const data = new FormData(form);
   const email = String(data.get("email")).trim().toLowerCase();
-  const users = readJSON(USERS_KEY, []);
+  const users = getUsers();
 
   if (
     users.some(function (u) {
@@ -314,7 +320,7 @@ authForms.login.addEventListener("submit", async function (e) {
   const submitBtn = form.querySelector(".auth-submit");
   const data = new FormData(form);
   const email = String(data.get("email")).trim().toLowerCase();
-  const users = readJSON(USERS_KEY, []);
+  const users = getUsers();
   const user = users.find(function (u) {
     return u.email === email;
   });
@@ -333,4 +339,9 @@ authForms.login.addEventListener("submit", async function (e) {
   submitBtn.disabled = true;
   showSuccess(form, "Signed in. Taking you to the site…");
   enterSite(user);
+});
+
+// restored from the back/forward cache: reset the disabled submit buttons
+window.addEventListener("pageshow", function (e) {
+  if (e.persisted) window.location.reload();
 });

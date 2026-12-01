@@ -10,12 +10,12 @@ if (loader) {
   window.setTimeout(function () {
     loader.classList.add("loader--hidden");
     document.body.classList.remove("overflow-hidden");
+    typeWriter(); // start once the title is actually visible
   }, LOADER_DURATION);
 }
 
 //varible
 const searchInput = document.querySelector(".search-input");
-const searchBox = document.querySelector(".search-box");
 const searchBtn = document.querySelector(".search-btn");
 const welcome = document.querySelector(".hero-welcome");
 const navOpenBtn = document.querySelector(".nav-open-icon");
@@ -45,18 +45,19 @@ function typeWriter() {
     setTimeout(typeWriter, 90);
   }
 }
-window.addEventListener("load", typeWriter);
+if (!loader) typeWriter();
 
 // open & close menu
 function openMobileNav() {
-  nav.classList.remove("-left-80");
+  nav.classList.remove("-left-80", "invisible");
   nav.classList.add("left-0");
   overlay.classList.add("overlay--visible");
   document.body.classList.add("overflow-hidden"); // lock page scroll behind the drawer
 }
 function closeMobileNav() {
+  if (!nav.classList.contains("left-0")) return; // already closed
   nav.classList.remove("left-0");
-  nav.classList.add("-left-80");
+  nav.classList.add("-left-80", "invisible");
   overlay.classList.remove("overlay--visible");
   document.body.classList.remove("overflow-hidden");
 }
@@ -64,6 +65,18 @@ function closeMobileNav() {
 navOpenBtn.addEventListener("click", openMobileNav);
 navcloseBtn.addEventListener("click", closeMobileNav);
 overlay.addEventListener("click", closeMobileNav);
+
+// close the drawer after choosing a section
+nav.addEventListener("click", function (e) {
+  if (e.target.closest("a")) closeMobileNav();
+});
+
+// close it when the screen grows past the mobile breakpoint (e.g. rotation)
+window
+  .matchMedia("(min-width: 40rem)")
+  .addEventListener("change", function (e) {
+    if (e.matches) closeMobileNav();
+  });
 
 // back to top button
 const backToTop = document.querySelector(".back-to-top");
@@ -121,39 +134,55 @@ if (backToTop && shopSection) {
   window.addEventListener("load", updateBackToTop);
 }
 
-const heartBtns = document.querySelectorAll(".heart-btn");
-
-heartBtns.forEach(function (heartBtn) {
-  heartBtn.addEventListener("click", function () {
-    const outline = this.querySelector(".heart-outline");
-    const filled = this.querySelector(".heart-filled");
-
-    outline.classList.toggle("hidden");
-    filled.classList.toggle("hidden");
+// favorite (heart) buttons: delegated so Swiper loop slides work too
+document.addEventListener("click", function (e) {
+  const likeBtn = e.target.closest(".like-btn");
+  if (!likeBtn) return;
+  [
+    "fill-red-500",
+    "stroke-red-500",
+    "fill-transparent",
+    "stroke-white",
+  ].forEach(function (name) {
+    likeBtn.classList.toggle(name);
   });
 });
-document.querySelectorAll(".like-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    btn.classList.toggle("fill-red-500");
-    btn.classList.toggle("stroke-red-500");
-    btn.classList.toggle("fill-transparent");
-    btn.classList.toggle("stroke-white");
+
+// newsletter: no backend yet, so keep the page from reloading
+const newsletterForm = document.querySelector("#newsletterForm");
+if (newsletterForm) {
+  newsletterForm.addEventListener("submit", function (e) {
+    e.preventDefault();
   });
-});
+}
 
 // cart
 const CART_STORAGE_KEY = "coffea-cart";
 
+function isCartItem(item) {
+  return Boolean(
+    item &&
+    typeof item.id === "string" &&
+    Number.isFinite(item.price) &&
+    Number.isFinite(item.qty),
+  );
+}
+
 function getCart() {
   try {
-    return JSON.parse(window.localStorage.getItem(CART_STORAGE_KEY)) || [];
+    const cart = JSON.parse(window.localStorage.getItem(CART_STORAGE_KEY));
+    return Array.isArray(cart) ? cart.filter(isCartItem) : [];
   } catch (e) {
     return [];
   }
 }
 
 function saveCart(cart) {
-  window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  try {
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch (e) {
+    console.warn("Could not save the cart", e);
+  }
 }
 
 function formatPrice(amount) {
@@ -483,93 +512,36 @@ document.addEventListener("click", function (e) {
 });
 
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") closeUserMenus();
+  if (e.key !== "Escape") return;
+  closeUserMenus();
+  closeAllCartDropdowns();
+  closeMobileNav();
 });
 
-//swiper varible
-var swiper = new Swiper(".mySwiper", {
-  slidesPerView: 4,
+// swipers: each one only controls its own arrows / pagination
+function productSwiperOptions(prefix) {
+  return {
+    slidesPerView: 1,
+    spaceBetween: 10,
+    loop: true,
+    navigation: { nextEl: `.${prefix}-next`, prevEl: `.${prefix}-prev` },
+    breakpoints: {
+      640: { slidesPerView: 2, spaceBetween: 20 },
+      1024: { slidesPerView: 3, spaceBetween: 50 },
+      1280: { slidesPerView: 4, spaceBetween: 10 },
+    },
+  };
+}
+
+new Swiper(".mySwiper", productSwiperOptions("coffee"));
+new Swiper(".mySwiper2", productSwiperOptions("dessert"));
+new Swiper(".mySwiper3", {
+  slidesPerView: 1,
   spaceBetween: 10,
   loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-  navigation: {
-    nextEl: ".coffee-next",
-    prevEl: ".coffee-prev",
-  },
+  pagination: { el: ".mySwiper3 .swiper-pagination", clickable: true },
   breakpoints: {
-    330: {
-      slidesPerView: 1,
-    },
-    640: {
-      slidesPerView: 2,
-      spaceBetween: 20,
-    },
-    1024: {
-      slidesPerView: 3,
-      spaceBetween: 50,
-    },
-    1280: {
-      slidesPerView: 4,
-      spaceBetween: 10,
-    },
-  },
-});
-var swiper = new Swiper(".mySwiper2", {
-  slidesPerView: 4,
-  spaceBetween: 10,
-  loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-  navigation: {
-    nextEl: ".dessert-next",
-    prevEl: ".dessert-prev",
-  },
-  breakpoints: {
-    330: {
-      slidesPerView: 1,
-    },
-    640: {
-      slidesPerView: 2,
-      spaceBetween: 20,
-    },
-    1024: {
-      slidesPerView: 3,
-      spaceBetween: 50,
-    },
-    1280: {
-      slidesPerView: 4,
-      spaceBetween: 10,
-    },
-  },
-});
-var swiper = new Swiper(".mySwiper3", {
-  slidesPerView: 4,
-  spaceBetween: 10,
-  loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-  navigation: {
-    nextEl: ".dessert-next",
-    prevEl: ".dessert-prev",
-  },
-  breakpoints: {
-    330: {
-      slidesPerView: 1,
-    },
-    910: {
-      slidesPerView: 2,
-      spaceBetween: 20,
-    },
-    1300: {
-      slidesPerView: 3,
-      spaceBetween: 50,
-    },
+    910: { slidesPerView: 2, spaceBetween: 20 },
+    1300: { slidesPerView: 3, spaceBetween: 50 },
   },
 });

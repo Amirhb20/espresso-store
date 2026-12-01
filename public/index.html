@@ -66,7 +66,7 @@
       </div>
     </div>
     <!-- add to cart toast -->
-    <div class="toast" id="cartToast">
+    <div class="toast" id="cartToast" role="status">
       <svg class="w-5 h-5 text-Cotton-Cream shrink-0">
         <use href="#check-circle"></use>
       </svg>
@@ -480,10 +480,11 @@
                 <input
                   type="text"
                   placeholder="Search..."
+                  aria-label="Search"
                   class="search-input outline-none"
                 />
 
-                <button class="search-btn">
+                <button type="button" class="search-btn" aria-label="Search">
                   <svg class="w-6 h-6">
                     <use href="#search"></use>
                   </svg>
@@ -590,7 +591,11 @@
                 <span class="cart-badge hidden">0</span>
               </button>
               <!-- bars svg -->
-              <button class="nav-open-icon cursor-pointer">
+              <button
+                type="button"
+                class="nav-open-icon cursor-pointer"
+                aria-label="Open menu"
+              >
                 <svg class="w-8 h-8 text-white">
                   <use href="#bars"></use>
                 </svg>
@@ -599,7 +604,7 @@
           </div>
           <!-- Menu -->
           <div
-            class="nav bg-Dark-Walnut w-80 max-w-[85vw] h-dvh fixed bottom-0 top-0 -left-80 py-12 px-6 z-20 overflow-y-auto overscroll-contain transition-all duration-500 ease-in-out"
+            class="nav invisible bg-Dark-Walnut w-80 max-w-[85vw] h-dvh fixed bottom-0 top-0 -left-80 py-12 px-6 z-20 overflow-y-auto overscroll-contain transition-all duration-500 ease-in-out"
           >
             <!-- menu top -->
             <div
@@ -608,7 +613,11 @@
               <h2 class="font-PlayfairDisplay-Bold text-xl text-white">
                 Coffea
               </h2>
-              <button class="nav-close-icon cursor-pointer">
+              <button
+                type="button"
+                class="nav-close-icon cursor-pointer"
+                aria-label="Close menu"
+              >
                 <svg class="w-8 h-8 text-white">
                   <use href="#x-mark"></use>
                 </svg>
@@ -619,11 +628,11 @@
               <ul
                 class="flex flex-col gap-10 **:font-Poppins-Medium **:text-white pt-12"
               >
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Coffee</a></li>
-                <li><a href="#">Bakery</a></li>
-                <li><a href="#">Shop</a></li>
-                <li><a href="#">About</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#coffee">Coffee</a></li>
+                <li><a href="#bakery">Bakery</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#about">About</a></li>
                 <li data-login-link><a href="./login.html#login">Login</a></li>
                 <li class="hidden" data-user-menu>
                   <div class="flex items-center gap-3">
@@ -690,7 +699,7 @@
             <h3
               class="hero-welcome font-Outfit-Medium text-xl sm:text-2xl text-white uppercase"
             >
-              wellcome
+              Welcome
             </h3>
             <!-- hero content title -->
             <h1
@@ -765,7 +774,7 @@
           <div>
             <h2 class="title-section pt-20 mb-16">our special coffee</h2>
             <!-- Swiper -->
-            <div class="relative">
+            <div class="relative xl:px-11 2xl:px-0">
               <div class="swiper mySwiper">
                 <div class="swiper-wrapper">
                   <div class="swiper-slide">
@@ -778,9 +787,11 @@
                           decoding="async"
                           src="./image/special coffee-(1).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -807,7 +818,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -836,9 +847,11 @@
                           decoding="async"
                           src="./image/special coffee-(2).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -865,7 +878,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -894,9 +907,11 @@
                           decoding="async"
                           src="./image/special coffee-(3).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -923,7 +938,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -952,9 +967,11 @@
                           decoding="async"
                           src="./image/special coffee-(4).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -981,7 +998,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1010,9 +1027,11 @@
                           decoding="async"
                           src="./image/special coffee-(1).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1039,7 +1058,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1068,9 +1087,11 @@
                           decoding="async"
                           src="./image/special coffee-(2).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1097,7 +1118,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1126,9 +1147,11 @@
                           decoding="async"
                           src="./image/special coffee-(3).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1155,7 +1178,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1184,9 +1207,11 @@
                           decoding="async"
                           src="./image/special coffee-(4).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1213,7 +1238,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1242,9 +1267,11 @@
                           decoding="async"
                           src="./image/special coffee-(1).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1271,7 +1298,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1293,16 +1320,26 @@
                 </div>
               </div>
               <button
-                class="hidden 2xl:flex coffee-prev bg-Cotton-Cream rounded-full p-4.5 cursor-pointer absolute top-[50%] -left-22"
+                type="button"
+                aria-label="Previous coffee"
+                class="hidden xl:flex coffee-prev items-center justify-center size-12 2xl:size-16 min-[110rem]:size-17.75 bg-Cotton-Cream rounded-full cursor-pointer absolute top-1/2 -translate-y-1/2 z-10 -left-3 2xl:-left-20 min-[110rem]:-left-35.5"
               >
-                <svg class="w-7 h-7 text-Dark-Walnut">
+                <svg
+                  class="size-6 2xl:size-7 min-[110rem]:size-8.5 text-Dark-Walnut"
+                  aria-hidden="true"
+                >
                   <use href="#arrow-left"></use>
                 </svg>
               </button>
               <button
-                class="hidden 2xl:flex coffee-next bg-Cotton-Cream rounded-full p-4.5 cursor-pointer absolute top-[50%] -right-22"
+                type="button"
+                aria-label="Next coffee"
+                class="hidden xl:flex coffee-next items-center justify-center size-12 2xl:size-16 min-[110rem]:size-17.75 bg-Cotton-Cream rounded-full cursor-pointer absolute top-1/2 -translate-y-1/2 z-10 -right-3 2xl:-right-20 min-[110rem]:-right-35.5"
               >
-                <svg class="w-7 h-7 text-Dark-Walnut">
+                <svg
+                  class="size-6 2xl:size-7 min-[110rem]:size-8.5 text-Dark-Walnut"
+                  aria-hidden="true"
+                >
                   <use href="#arrow-right"></use>
                 </svg>
               </button>
@@ -1312,7 +1349,7 @@
           <div>
             <h2 class="title-section pt-20 mb-16">our special dessert</h2>
             <!-- Swiper -->
-            <div class="relative">
+            <div class="relative xl:px-11 2xl:px-0">
               <div class="swiper mySwiper2">
                 <div class="swiper-wrapper">
                   <div class="swiper-slide">
@@ -1325,9 +1362,11 @@
                           decoding="async"
                           src="./image/special dessert (1).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1354,7 +1393,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1382,9 +1421,12 @@
                           loading="lazy"
                           decoding="async"
                           src="./image/special dessert (2).png"
-                          class="w-full h-72 rounded-xl"
+                          alt="dessert"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1411,7 +1453,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1440,9 +1482,11 @@
                           decoding="async"
                           src="./image/special dessert (3).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1469,7 +1513,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1498,9 +1542,11 @@
                           decoding="async"
                           src="./image/special dessert (3).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1527,7 +1573,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1556,9 +1602,11 @@
                           decoding="async"
                           src="./image/special dessert (1).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1585,7 +1633,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1614,9 +1662,11 @@
                           decoding="async"
                           src="./image/special dessert (2).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1643,7 +1693,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1672,9 +1722,11 @@
                           decoding="async"
                           src="./image/special dessert (3).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1701,7 +1753,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1730,9 +1782,11 @@
                           decoding="async"
                           src="./image/special dessert (4).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1759,7 +1813,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1788,9 +1842,11 @@
                           decoding="async"
                           src="./image/special dessert (1).png"
                           alt="coffee"
-                          class="w-full h-72 rounded-xl"
+                          class="w-full h-72 object-cover rounded-xl"
                         />
                         <button
+                          type="button"
+                          aria-label="Add to favorites"
                           class="like-btn absolute top-4 right-4 cursor-pointer transition-colors duration-300 fill-transparent stroke-white"
                         >
                           <svg class="w-8 h-8">
@@ -1817,7 +1873,7 @@
                         </p>
                         <div class="flex items-center gap-2">
                           <button
-                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
+                            class="bg-Warm-Coffee rounded-lg px-4 md:px-5 xl:px-3 2xl:px-5 py-2 md:py-2.5 font-Poppins-Medium text-base text-white cursor-pointer"
                           >
                             Order Now
                           </button>
@@ -1839,16 +1895,26 @@
                 </div>
               </div>
               <button
-                class="hidden 2xl:flex dessert-prev bg-Cotton-Cream rounded-full p-4.5 cursor-pointer absolute top-[50%] -left-22"
+                type="button"
+                aria-label="Previous dessert"
+                class="hidden xl:flex dessert-prev items-center justify-center size-12 2xl:size-16 min-[110rem]:size-17.75 bg-Cotton-Cream rounded-full cursor-pointer absolute top-1/2 -translate-y-1/2 z-10 -left-3 2xl:-left-20 min-[110rem]:-left-35.5"
               >
-                <svg class="w-7 h-7 text-Dark-Walnut">
+                <svg
+                  class="size-6 2xl:size-7 min-[110rem]:size-8.5 text-Dark-Walnut"
+                  aria-hidden="true"
+                >
                   <use href="#arrow-left"></use>
                 </svg>
               </button>
               <button
-                class="hidden 2xl:flex dessert-next bg-Cotton-Cream rounded-full p-4.5 cursor-pointer absolute top-[50%] -right-22"
+                type="button"
+                aria-label="Next dessert"
+                class="hidden xl:flex dessert-next items-center justify-center size-12 2xl:size-16 min-[110rem]:size-17.75 bg-Cotton-Cream rounded-full cursor-pointer absolute top-1/2 -translate-y-1/2 z-10 -right-3 2xl:-right-20 min-[110rem]:-right-35.5"
               >
-                <svg class="w-7 h-7 text-Dark-Walnut">
+                <svg
+                  class="size-6 2xl:size-7 min-[110rem]:size-8.5 text-Dark-Walnut"
+                  aria-hidden="true"
+                >
                   <use href="#arrow-right"></use>
                 </svg>
               </button>
@@ -1876,9 +1942,9 @@
             <button
               class="bg-Dark-Walnut p-3 lg:px-9.5 lg:py-3 mb-4 mx-auto sm:mx-0 mt-4 rounded-full lg:mt-6 flex items-center gap-1 cursor-pointer"
             >
-              <h3 class="font-Outfit-Medium text-Off-White-Gray">
+              <span class="font-Outfit-Medium text-Off-White-Gray">
                 Explore Out Products
-              </h3>
+              </span>
               <svg class="w-7 h-5">
                 <use href="#double-arrow"></use>
               </svg>
@@ -1908,7 +1974,7 @@
           <div class="swiper-wrapper">
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -1970,7 +2036,7 @@
             </div>
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -2032,7 +2098,7 @@
             </div>
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -2094,7 +2160,7 @@
             </div>
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -2156,7 +2222,7 @@
             </div>
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -2218,7 +2284,7 @@
             </div>
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -2280,7 +2346,7 @@
             </div>
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -2342,7 +2408,7 @@
             </div>
             <div class="swiper-slide">
               <div
-                class="w-90 sm:w-110 bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
+                class="w-90 sm:w-110 max-w-full bg-Cotton-Cream/40 border-2 border-solid border-Dark-Walnut/10 rounded-2xl mx-auto mb-25"
               >
                 <!-- Card header -->
                 <div>
@@ -2423,10 +2489,11 @@
               <p
                 class="text-12 sm:text-sm lg:text-base text-Dark-Walnut font-Poppins-Medium mb-6"
               >
-                Subscribe to our newsletter in get 15% off discount code.
+                Subscribe to our newsletter and get 15% off discount code.
               </p>
 
               <form
+                id="newsletterForm"
                 class="flex flex-col sm:flex-row items-center gap-5 sm:gap-3 mb-13"
               >
                 <div
@@ -2437,6 +2504,10 @@
                   </svg>
                   <input
                     type="email"
+                    name="email"
+                    autocomplete="email"
+                    aria-label="Email address"
+                    required
                     placeholder="Email address"
                     class="flex-1 min-w-0 placeholder:text-Dark-Walnut placeholder:font-Poppins-SemiBold placeholder:text-base font-Poppins-Medium outline-none border-none"
                   />
@@ -2545,7 +2616,7 @@
     </footer>
     <!-- back to top -->
     <button type="button" class="back-to-top" aria-label="Back to top">
-      <svg class="w-5 h-5 sm:w-6 sm:h-6 text-Dark-Walnut">
+      <svg class="w-5 h-5 sm:w-6 sm:h-6 text-Cotton-Cream bg-Dark-Walnut">
         <use href="#arrow-up"></use>
       </svg>
     </button>
