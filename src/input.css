@@ -1,69 +1,52 @@
 @import "tailwindcss";
 @font-face {
   font-family: "Outfit-Medium";
-  src:
-    local("Outfit-Medium"), url(../fonts/Outfit-Medium.ttf), format(truetype);
+  src: url(../font/Outfit-Medium.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Outfit-Regular";
-  src:
-    local("Outfit-Regular"), url(../fonts/Outfit-Regular.ttf), format(truetype);
+  src: url(../font/Outfit-Regular.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Outfit-SemiBold";
-  src:
-    local("Outfit-SemiBold"), url(../fonts/Outfit-SemiBold.ttf),
-    format(truetype);
+  src: url(../font/Outfit-SemiBold.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "PlayfairDisplay-Bold";
-  src:
-    local("PlayfairDisplay-Bold"), url(../fonts/PlayfairDisplay-Bold.ttf),
-    format(truetype);
+  src: url(../font/PlayfairDisplay-Bold.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "PlayfairDisplay-SemiBold";
-  src:
-    local("PlayfairDisplay-SemiBold"),
-    url(../fonts/PlayfairDisplay-SemiBold.ttf), format(truetype);
+  src: url(../font/PlayfairDisplay-SemiBold.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "PlayfairDisplay-Medium";
-  src:
-    local("PlayfairDisplay-Medium"), url(../fonts/PlayfairDisplay-Medium.ttf),
-    format(truetype);
+  src: url(../font/PlayfairDisplay-Medium.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Poppins-Medium";
-  src:
-    local("Poppins-Medium"), url(../fonts/Poppins-Medium.ttf), format(truetype);
+  src: url(../font/Poppins-Medium.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Poppins-SemiBold";
-  src:
-    local("Poppins-SemiBold"), url(../fonts/Poppins-SemiBold.ttf),
-    format(truetype);
+  src: url(../font/Poppins-SemiBold.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Poppins-Regular";
-  src:
-    local("Poppins-Regular"), url(../fonts/Poppins-Regular.ttf),
-    format(truetype);
+  src: url(../font/Poppins-Regular.ttf) format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "ReggaeOne-Regular";
-  src:
-    local("ReggaeOne-Regular"), url(../fonts/ReggaeOne-Regular.ttf),
-    format(truetype);
+  src: url(../font/ReggaeOne-Regular.ttf) format("truetype");
   font-display: swap;
 }
 
